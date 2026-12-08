@@ -1,0 +1,13 @@
+services:
+  desk:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - desk-data:/desk/instance
+      - ./settings.toml:/desk/settings.toml:ro
+    environment:
+      DESK_SEED: ${DESK_SEED:-1}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+volumes:
+  desk-data:
